@@ -3,7 +3,6 @@ package com.bank.auth.service;
 import com.bank.auth.model.User;
 import com.bank.auth.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
@@ -17,9 +16,6 @@ public class AuthService {
     @Autowired
     private UserRepository userRepository;
     
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-    
     public User registerUser(User user) {
         // Check if username or email already exists
         if (userRepository.existsByUsername(user.getUsername())) {
@@ -29,8 +25,8 @@ public class AuthService {
             throw new RuntimeException("Email already exists");
         }
         
-        // Encode password
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        // Store password as plain text (not recommended for production)
+        // user.setPassword(user.getPassword()); // Password is already set
         
         return userRepository.save(user);
     }
@@ -40,7 +36,7 @@ public class AuthService {
         
         if (userOpt.isPresent()) {
             User user = userOpt.get();
-            if (passwordEncoder.matches(password, user.getPassword()) && user.getEnabled()) {
+            if (password.equals(user.getPassword()) && user.getEnabled()) {
                 // Update last login
                 user.setLastLogin(LocalDateTime.now());
                 userRepository.save(user);
@@ -73,7 +69,7 @@ public class AuthService {
         
         // Only update password if provided
         if (userDetails.getPassword() != null && !userDetails.getPassword().isEmpty()) {
-            user.setPassword(passwordEncoder.encode(userDetails.getPassword()));
+            user.setPassword(userDetails.getPassword()); // Store as plain text
         }
         
         return userRepository.save(user);
