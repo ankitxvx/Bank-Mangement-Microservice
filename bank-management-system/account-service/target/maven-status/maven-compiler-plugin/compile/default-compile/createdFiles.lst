@@ -1,0 +1,9 @@
+com\bank\account\controller\AccountController.class
+com\bank\account\service\AccountService.class
+com\bank\account\repository\BankAccountRepository.class
+com\bank\account\model\Transaction.class
+com\bank\account\repository\TransactionRepository.class
+com\bank\account\model\BankAccount.class
+com\bank\account\model\CurrentAccount.class
+com\bank\account\model\SavingsAccount.class
+com\bank\account\AccountServiceApplication.class
